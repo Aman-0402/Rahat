@@ -1,0 +1,43 @@
+import { HeartHandshake } from "lucide-react";
+import { t } from "../i18n";
+import { SectionHead } from "./Blocks";
+
+const STEPS = [
+  ["Tell us where it hurts and since when", "A short chat, with no hurry. Tell us what you cannot do now, and bring any old X-rays or reports."],
+  ["A gentle check of how you move", "We watch how you stand, walk and bend, and test strength and feeling. An X-ray is taken only when it helps."],
+  ["A plan in plain words, with the cost", "We show you what we see and tell you the price before anything starts."],
+  ["Care only after you say yes", "Most pain settles without surgery. We start with the gentlest care that can work."],
+  ["A home plan on WhatsApp", "You get exercises and advice in writing, and you can message us if something feels wrong."],
+];
+
+/** The first visit step by step, and the promise of comfort, for nervous patients. */
+export default function FirstVisit() {
+  return (
+    <section className="wrap py-14 sm:py-20" aria-labelledby="first-title">
+      <SectionHead id="first-title" title="Your first visit, step by step" text="Not sure what to expect? Here is exactly what happens, so there are no surprises." />
+      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <ol data-reveal className="grid gap-3">
+          {STEPS.map(([title, text], i) => (
+            <li key={title} className="flex gap-4 rounded-2xl border border-line bg-white p-4 sm:p-5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent font-display text-xl font-bold text-white">{i + 1}</span>
+              <div>
+                <h3 className="font-display text-xl font-bold">{t(title)}</h3>
+                <p className="mt-1 text-muted">{t(text)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <aside data-reveal className="grid content-start gap-3 self-start rounded-[2rem] bg-mint p-6 sm:p-8">
+          <HeartHandshake size={34} className="text-open" aria-hidden />
+          <h3 className="font-display text-2xl font-bold">{t("Care that is gentle")}</h3>
+          <ul className="grid gap-2 text-lg">
+            <li>{t("We tell you what we are about to do, before we touch.")}</li>
+            <li>{t("Say stop at any time, and we stop.")}</li>
+            <li>{t("Exercises start small and grow at your pace.")}</li>
+            <li>{t("No treatment you have not agreed to, and no scan you do not need.")}</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  );
+}

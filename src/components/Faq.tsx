@@ -1,0 +1,42 @@
+import { MessageCircle, Plus } from "lucide-react";
+import { PAGES, enquiry } from "../clinic";
+import { groupHours } from "../logic.js";
+import { getLang, rich, t } from "../i18n";
+import { CLINIC } from "../site";
+
+/** Answers are plain text or text with links. The hours answer is built from the clinic's real hours. */
+const QUESTIONS: [string, () => React.ReactNode][] = [
+  ["How do I book a visit?", () => t("Choose a doctor, a kind of care and a day on the Book page and press Send on WhatsApp. Your details open as a ready message. You press send, and the clinic replies to confirm your time.")],
+  ["Is my visit confirmed when I send the message?", () => t("Not yet. It is confirmed when the clinic replies with your time.")],
+  ["Will I need surgery?", () => t("Most back, neck and joint pain settles with medicine, exercise and time. Surgery is advised only when other care has not worked, or when a nerve or bone is in danger. We tell you early either way.")],
+  ["What do the prices mean?", () => t("They are sample starting prices. The doctor tells you the real cost after the check, before any treatment starts.")],
+  ["When is the clinic open?", () => `${groupHours(CLINIC.hours, getLang()).map(({ label, text }) => `${label}: ${text}`).join(". ")}${getLang() === "hi" ? "।" : "."}`],
+  ["Should I bring my old X-rays and reports?", () => t("Yes, please. Bring any scans, reports and the medicines you take. They save time, and they can save you a second scan.")],
+  ["What if it is an emergency?", () => rich("After an accident, with a bent limb, weakness in both legs, trouble passing urine or stool, or a hot swollen joint with fever, go to the nearest hospital or call {link}. Do not wait for a reply on WhatsApp.", { link: <a className="font-bold underline" href="tel:112">112</a> })],
+];
+
+export default function Faq() {
+  return (
+    <section className="wrap py-14 sm:py-20" aria-labelledby="faq-title">
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div data-reveal className="lg:sticky lg:top-24 lg:self-start">
+          <h2 id="faq-title" className="title text-balance">{t("Common questions")}</h2>
+          <p className="mt-3 max-w-[34ch] text-lg text-muted">{t("Quick answers before you book. Still unsure? Ask us on WhatsApp.")}</p>
+          <a className="btn btn-lg mt-6" href={enquiry()} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden />{t("Ask on WhatsApp")}</a>
+        </div>
+
+        <div data-reveal className="grid gap-3">
+          {QUESTIONS.map(([question, answer]) => (
+            <details key={question} name="faq" className="group rounded-2xl border border-line bg-white open:border-accent/40 open:shadow-lg open:shadow-ink/5">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-3 font-display text-lg font-bold marker:hidden [&::-webkit-details-marker]:hidden">
+                {t(question)}
+                <Plus size={22} className="shrink-0 text-accent transition-transform duration-200 group-open:rotate-45" aria-hidden />
+              </summary>
+              <p className="max-w-[60ch] px-5 pb-5 text-lg text-muted">{answer()}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
