@@ -43,3 +43,4 @@ Making this site for a real clinic (do not push a real clinic's data to this pub
 ## Progress
 
 - 2026-12-23: first version. Built from Muskaan's code. Five pages, English and Hindi, body pain finder (8 areas, 6 feelings, who to see), 3D spine with four condition views, eleven kinds of care with sample prices, booking request and a short question form on WhatsApp, first-visit steps, two sample specialists, drawn opening.
+- 2026-12-23: Better body and spine UI at the owner's request. The pain finder's body is one smooth outline with soft tappable ovals, a faint spine and a glow on the chosen place (`BODY` and `SPOTS` in `Finder.tsx`, `.body-spot` in `index.css`). The 3D spine has a hint pill, region chips (Neck, Chest, Lower back, Sacrum and pelvis) that work without dragging (`select()` in `spine.ts`), a stronger highlight and a softer backdrop.

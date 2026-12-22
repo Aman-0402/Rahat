@@ -260,7 +260,7 @@ export function startSpine(host: HTMLElement, onPick: (region: Region | null) =>
   let selected: Region | null = null;
   let hover: Region | null = null;
   const highlight = () => {
-    const lit = (r: Region) => (selected === r ? [0x2f3b9b, 0.6] : hover === r ? [0x1b2260, 0.35] : [0, 0]);
+    const lit = (r: Region) => (selected === r ? [0x5566f0, 1.0] : hover === r ? [0x2f3b9b, 0.5] : [0, 0]);
     boneMats.forEach((m, i) => { const [c, k] = lit(region(i)); m.emissive.set(c); m.emissiveIntensity = k; });
     const [pc, pk] = lit("pelvis");
     pelvisMat.emissive.set(pc);
@@ -326,6 +326,12 @@ export function startSpine(host: HTMLElement, onPick: (region: Region | null) =>
   loop();
 
   return {
+    /** Light a region from outside the canvas (the region chips). */
+    select(r: Region | null) {
+      selected = r;
+      highlight();
+      onPick(r);
+    },
     setMode(next: Mode) {
       mode = next;
       turnBack = true;

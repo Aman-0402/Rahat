@@ -25,7 +25,7 @@ export const MODES: { id: Mode; label: string; text: string; treatment?: string 
 /** The 3D spine. It starts by itself on a roomy screen with a mouse, and on request everywhere else. */
 export default function Viewer() {
   const host = useRef<HTMLDivElement>(null);
-  const api = useRef<{ setMode: (m: Mode) => void; stop: () => void } | null>(null);
+  const api = useRef<{ setMode: (m: Mode) => void; select: (r: Region | null) => void; stop: () => void } | null>(null);
   const [on, setOn] = useState(false);
   const [failed, setFailed] = useState(false);
   const [mode, setMode] = useState<Mode>("healthy");
@@ -55,6 +55,11 @@ export default function Viewer() {
     setMode(m);
     api.current?.setMode(m);
   };
+  const pick = (r: Region) => {
+    const next = picked === r ? null : r;
+    setPicked(next);
+    api.current?.select(next);
+  };
   const current = MODES.find((m) => m.id === mode)!;
   const info = picked ? REGIONS[picked] : null;
 
@@ -62,10 +67,11 @@ export default function Viewer() {
     <section id="viewer" className="wrap scroll-mt-24 py-14 sm:py-20" aria-labelledby="viewer-title">
       <SectionHead id="viewer-title" title="Your spine, in 3D" text="Turn the spine, tap a part, and see what a slipped disc, sciatica, poor posture or weak bones look like." />
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <div data-reveal className="relative overflow-hidden rounded-[2rem] border border-line bg-gradient-to-b from-peach to-white">
+        <div data-reveal className="relative overflow-hidden rounded-[2rem] border border-line bg-[radial-gradient(80%_60%_at_50%_38%,#ffffff,var(--color-mint)_70%,#cdd5f3)]">
           <div ref={host} className="h-[min(110vw,32rem)] min-h-80 touch-pan-y lg:h-[34rem]" role="img" aria-label={t("A 3D model of the spine with the head and pelvis. Drag to turn it, tap a part to learn about it.")} />
+          {on && !failed && <p className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-sm font-semibold shadow-sm shadow-ink/10">{t("Drag to turn. Tap a part.")}</p>}
           {!on && (
-            <div className="absolute inset-0 grid place-items-center gap-3 bg-gradient-to-b from-peach to-white p-6 text-center">
+            <div className="absolute inset-0 grid place-items-center gap-3 bg-[radial-gradient(80%_60%_at_50%_38%,#ffffff,var(--color-mint)_70%,#cdd5f3)] p-6 text-center">
               <div className="grid justify-items-center gap-4">
                 <SpineStatic className="h-52 w-32 max-w-full" />
                 <button type="button" className="btn btn-primary btn-lg" onClick={() => setOn(true)}><Box size={20} aria-hidden />{t("Open the 3D spine")}</button>
@@ -80,6 +86,12 @@ export default function Viewer() {
             {MODES.map((m) => (
               <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => choose(m.id)}
                 className="btn min-h-11 aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white">{t(m.label)}</button>
+            ))}
+          </div>
+          <div role="group" aria-label={t("Parts of the spine")} className="flex flex-wrap gap-2 border-t border-line pt-4">
+            {(Object.keys(REGIONS) as Region[]).map((r) => (
+              <button key={r} type="button" aria-pressed={picked === r} onClick={() => pick(r)}
+                className="btn min-h-10 px-3 text-sm aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">{t(REGIONS[r].name.replace(/ \(.*\)$/, ""))}</button>
             ))}
           </div>
           <div role="status" aria-live="polite" className="grid gap-3">

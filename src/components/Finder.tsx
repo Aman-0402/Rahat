@@ -7,21 +7,24 @@ import { whatsappUrl } from "../logic.js";
 import { CLINIC, treatment } from "../site";
 import { SectionHead } from "./Blocks";
 
-/** The body seen from behind. Each tappable part names the area it belongs to; the rest is only shape. */
-const PARTS: { area: string; shape: React.ReactNode }[] = [
-  { area: "neck", shape: <rect x="107" y="58" width="26" height="26" rx="10" /> },
-  { area: "shoulder", shape: <circle cx="76" cy="98" r="20" /> },
-  { area: "shoulder", shape: <circle cx="164" cy="98" r="20" /> },
-  { area: "arm", shape: <rect x="44" y="118" width="24" height="132" rx="12" transform="rotate(5 56 118)" /> },
-  { area: "arm", shape: <rect x="172" y="118" width="24" height="132" rx="12" transform="rotate(-5 184 118)" /> },
-  { area: "upperback", shape: <path d="M92 86h56l6 62h-68z" /> },
-  { area: "lowerback", shape: <path d="M86 152h68l-4 66h-60z" /> },
-  { area: "hip", shape: <ellipse cx="97" cy="246" rx="27" ry="24" /> },
-  { area: "hip", shape: <ellipse cx="143" cy="246" rx="27" ry="24" /> },
-  { area: "knee", shape: <circle cx="98" cy="340" r="19" /> },
-  { area: "knee", shape: <circle cx="142" cy="340" r="19" /> },
-  { area: "foot", shape: <ellipse cx="96" cy="408" rx="22" ry="9" /> },
-  { area: "foot", shape: <ellipse cx="144" cy="408" rx="22" ry="9" /> },
+/** One smooth outline of the body seen from behind. */
+const BODY = "M108 62C108 72 106 78 98 82C84 86 66 88 58 98C50 106 48 120 46 140C44 165 40 195 36 225C34 238 32 248 34 254C40 260 48 258 50 250C54 232 58 205 62 180C64 168 66 156 70 150C72 175 74 200 78 225C80 238 78 250 74 262C70 285 72 310 76 335C78 350 80 362 82 372C84 392 82 410 80 418C79 424 82 430 90 431L112 431C114 420 114 400 114 380C114 340 116 310 120 292C124 310 126 340 126 380C126 400 126 420 128 431L150 431C158 430 161 424 160 418C158 410 156 392 158 372C160 362 162 350 164 335C168 310 170 285 166 262C162 250 160 238 162 225C166 200 168 175 170 150C174 156 176 168 178 180C182 205 186 232 190 250C192 258 200 260 206 254C208 248 206 238 204 225C200 195 196 165 194 140C192 120 190 106 182 98C174 88 156 86 142 82C134 78 132 72 132 62Z";
+
+/** Tappable spots on the body. Each names the area it belongs to; the shapes are soft ovals, so a thumb can hit them. */
+const SPOTS: { area: string; cx: number; cy: number; rx: number; ry: number; turn?: number }[] = [
+  { area: "neck", cx: 120, cy: 70, rx: 13, ry: 12 },
+  { area: "shoulder", cx: 68, cy: 100, rx: 19, ry: 15 },
+  { area: "shoulder", cx: 172, cy: 100, rx: 19, ry: 15 },
+  { area: "arm", cx: 51, cy: 185, rx: 11, ry: 40, turn: 4 },
+  { area: "arm", cx: 189, cy: 185, rx: 11, ry: 40, turn: -4 },
+  { area: "upperback", cx: 120, cy: 122, rx: 28, ry: 26 },
+  { area: "lowerback", cx: 120, cy: 188, rx: 27, ry: 26 },
+  { area: "hip", cx: 96, cy: 256, rx: 21, ry: 20 },
+  { area: "hip", cx: 144, cy: 256, rx: 21, ry: 20 },
+  { area: "knee", cx: 97, cy: 372, rx: 16, ry: 16 },
+  { area: "knee", cx: 143, cy: 372, rx: 16, ry: 16 },
+  { area: "foot", cx: 100, cy: 423, rx: 16, ry: 8 },
+  { area: "foot", cx: 140, cy: 423, rx: 16, ry: 8 },
 ];
 
 const URGENCY = { today: "See a doctor today", soon: "Book within a few days" } as Record<string, string>;
@@ -39,29 +42,34 @@ export default function Finder() {
   const ask = result ? whatsappUrl(CLINIC.phone, t("Hello {name}, I have this problem: {note}. When can I come?", { name: CLINIC.name, note })) : "";
   const book = result ? `${BOOK}?treatment=${first!.id}&note=${encodeURIComponent(note)}#book` : BOOK;
 
-  const partClass = (a: string) => (area === a ? "fill-accent stroke-accent" : "fill-white stroke-ink/40 group-hover/part:fill-mint");
-
   return (
     <section id="finder" className="wrap scroll-mt-24 py-14 sm:py-20" aria-labelledby="finder-title">
       <SectionHead id="finder-title" title="Where does it hurt?" text="Tap the place, say how it feels, and we suggest what it may be, who to see and what to do next. This is guidance, not a diagnosis." />
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div data-reveal className="rounded-[2rem] border border-line bg-white p-5 sm:p-8">
           <p className="font-display text-xl font-bold">{t("1. Tap the place")}</p>
-          <svg viewBox="0 0 240 430" className="mx-auto mt-3 h-auto w-full max-w-[17rem]" aria-hidden>
-            <circle cx="120" cy="36" r="24" className="fill-peach" />
-            <rect x="86" y="86" width="68" height="132" rx="18" className="fill-peach" />
-            <rect x="82" y="260" width="30" height="70" rx="14" className="fill-peach" />
-            <rect x="128" y="260" width="30" height="70" rx="14" className="fill-peach" />
-            <rect x="84" y="358" width="26" height="46" rx="12" className="fill-peach" />
-            <rect x="130" y="358" width="26" height="46" rx="12" className="fill-peach" />
-            {PARTS.map((part, i) => (
-              <g key={i} className="group/part cursor-pointer" onClick={() => setArea(part.area)}>
-                <g className={`${partClass(part.area)} transition-colors`} strokeWidth="1.8">{part.shape}</g>
+          <div className="body-figure mx-auto mt-3 w-full max-w-[18rem]">
+            <svg viewBox="0 0 240 440" className="h-auto w-full" aria-hidden>
+              <defs>
+                <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#f3ead6" />
+                  <stop offset="1" stopColor="#e3d6b8" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="120" cy="432" rx="64" ry="6" fill="#14183a" opacity="0.08" />
+              <ellipse cx="120" cy="36" rx="22" ry="26" fill="url(#skin)" stroke="#14183a" strokeOpacity="0.25" strokeWidth="1.5" />
+              <path d={BODY} fill="url(#skin)" stroke="#14183a" strokeOpacity="0.25" strokeWidth="1.5" strokeLinejoin="round" />
+              <g fill="#14183a" opacity="0.2">
+                {Array.from({ length: 13 }, (_, i) => <rect key={i} x={120 - 3 - i * 0.2} y={82 + i * 10.500} width={6 + i * 0.5} height="5" rx="2" />)}
               </g>
-            ))}
-            <path d="M120 90v128" stroke="var(--color-ink)" strokeOpacity="0.25" strokeWidth="2" strokeDasharray="1 7" strokeLinecap="round" />
-            <text x="120" y="428" textAnchor="middle" className="fill-muted text-[12px] font-semibold">{t("Back view")}</text>
-          </svg>
+              {SPOTS.map((p, i) => (
+                <g key={i} className={`body-spot${area === p.area ? " is-on" : ""}`} onClick={() => setArea(p.area)}>
+                  <ellipse cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} transform={p.turn ? `rotate(${p.turn} ${p.cx} ${p.cy})` : undefined} />
+                </g>
+              ))}
+            </svg>
+            <p className="mt-1 text-center text-sm font-semibold text-muted">{areaLabel ? t(areaLabel) : t("Back view")}</p>
+          </div>
           <div role="group" aria-label={t("Where does it hurt?")} className="mt-4 flex flex-wrap gap-2">
             {AREAS.map((a) => (
               <button key={a.id} type="button" aria-pressed={area === a.id} onClick={() => setArea(a.id)}

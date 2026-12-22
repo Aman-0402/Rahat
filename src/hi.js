@@ -358,4 +358,7 @@ export const HI = {
   "Bone, joint and back clinic in Bokaro Steel City": "बोकारो स्टील सिटी में हड्डी, जोड़ और कमर का क्लिनिक",
   "Hip": "कूल्हा",
   "a session": "प्रति सत्र",
+  "Chest": "छाती",
+  "Drag to turn. Tap a part.": "घुमाने के लिए खींचें। किसी हिस्से पर टैप करें।",
+  "Parts of the spine": "रीढ़ के हिस्से",
 };
