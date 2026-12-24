@@ -4,6 +4,7 @@ A frontend-only sample website for bone, joint and back clinics (orthopedic care
 
 - **Live:** https://aman-0402.github.io/Rahat/
 - **Part of:** the freelance portfolio at https://aman-0402.github.io/freelancer/ (Work page)
+- **Want a site like this?** Pick the features and send them on WhatsApp: https://aman-0402.github.io/freelancer/work/rahat/start/
 
 > The clinic, doctors, prices and phone number are made up.
 
