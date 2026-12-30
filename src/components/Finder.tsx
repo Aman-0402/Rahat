@@ -62,14 +62,14 @@ export default function Finder() {
     <section id="finder" className="wrap scroll-mt-24 py-14 sm:py-20" aria-labelledby="finder-title">
       <SectionHead id="finder-title" title="Where does it hurt?" text="Tap the place, say how it feels, and we suggest what it may be, who to see and what to do next. This is guidance, not a diagnosis." />
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <div data-reveal className="rounded-[2rem] border border-line bg-white p-5 sm:p-8">
+        <div data-reveal className="rounded-xl border border-line bg-white p-5 sm:p-8">
           <p className="font-display text-xl font-bold">{t("1. Tap the place")}</p>
           <div className="body-figure mx-auto mt-3 w-full max-w-[18rem]">
             <svg viewBox="0 0 240 440" className="h-auto w-full" aria-hidden>
               <defs>
                 <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#f3ead6" />
-                  <stop offset="1" stopColor="#e3d6b8" />
+                  <stop offset="0" stopColor="#fff3cf" />
+                  <stop offset="1" stopColor="#ffdf85" />
                 </linearGradient>
               </defs>
               <ellipse cx="120" cy="432" rx="64" ry="6" fill="#14183a" opacity="0.08" />
@@ -94,22 +94,22 @@ export default function Finder() {
           </div>
         </div>
 
-        <div data-reveal className="grid content-start gap-5 rounded-[2rem] border border-line bg-white p-5 sm:p-8">
+        <div data-reveal className="grid content-start gap-5 rounded-xl border border-line bg-white p-5 sm:p-8">
           <div>
             <p className="font-display text-xl font-bold">{t("2. How does it feel?")}</p>
             <div role="group" aria-label={t("How does it feel?")} className="mt-3 grid gap-2 sm:grid-cols-2">
               {SYMPTOMS.map((s) => (
                 <button key={s.id} type="button" aria-pressed={symptom === s.id} onClick={() => setSymptom(s.id)}
-                  className="btn justify-start rounded-2xl py-2 text-left aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white">{t(s.label)}</button>
+                  className="btn justify-start rounded-lg py-2 text-left aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white">{t(s.label)}</button>
               ))}
             </div>
           </div>
 
           <div role="status" aria-live="polite">
-            {!result && <p className="rounded-2xl bg-peach p-4 text-muted">{t("Choose a place and a feeling to see what it may be.")}</p>}
+            {!result && <p className="rounded-lg bg-bone p-4 text-muted">{t("Choose a place and a feeling to see what it may be.")}</p>}
             {result && first && (
-              <div className="grid gap-3 rounded-2xl bg-peach p-5">
-                <p className={`inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 text-sm font-bold ${result.urgency === "today" ? "bg-accent text-white" : "bg-sun text-ink"}`}>{t(URGENCY[result.urgency])}</p>
+              <div className="grid gap-3 rounded-lg bg-bone p-5">
+                <p className={`w-fit border-l-4 pl-3 font-bold ${result.urgency === "today" ? "border-accent text-accent" : "border-sun"}`}>{t(URGENCY[result.urgency])}</p>
                 <h3 className="font-display text-2xl font-bold">{t(result.cause)}</h3>
                 <p>{t(result.why)}</p>
                 <p><b>{t("Until you are seen:")}</b> {t(result.tip)}</p>
@@ -128,7 +128,7 @@ export default function Finder() {
             )}
           </div>
 
-          <p className="flex gap-2 rounded-2xl border border-sun bg-sun-soft p-4 text-sm"><TriangleAlert size={20} className="mt-0.5 shrink-0" aria-hidden />{t(EMERGENCY)}</p>
+          <p className="flex gap-2 rounded-lg border border-sun bg-sun-soft p-4 text-sm"><TriangleAlert size={20} className="mt-0.5 shrink-0" aria-hidden />{t(EMERGENCY)}</p>
         </div>
       </div>
     </section>

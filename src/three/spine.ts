@@ -276,7 +276,7 @@ export function startSpine(host: HTMLElement, onPick: (region: Region | null) =>
   let selected: Region | null = null;
   let hover: Region | null = null;
   const highlight = () => {
-    const lit = (r: Region) => (selected === r ? [0x5566f0, 1.0] : hover === r ? [0x2f3b9b, 0.5] : [0, 0]);
+    const lit = (r: Region) => (selected === r ? [0x5566f0, 1.0] : hover === r ? [0x2a35b5, 0.5] : [0, 0]);
     boneMats.forEach((m, i) => { const [c, k] = lit(region(i)); m.emissive.set(c); m.emissiveIntensity = k; });
     const [pc, pk] = lit("pelvis");
     pelvisMat.emissive.set(pc);

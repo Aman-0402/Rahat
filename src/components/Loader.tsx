@@ -67,7 +67,7 @@ export default function Loader() {
           const vars = { "--x0": `${a.x}px`, "--y0": `${a.y}px`, "--r0": `${a.r}deg`, "--x1": `${b.x}px`, "--y1": `${b.y}px`, "--r1": `${b.r}deg`, "--i": i } as React.CSSProperties;
           return (
             <g key={i} className="ra-bone" style={vars}>
-              <g className="ra-pop"><Vertebra p={b} c={{ bone: "#f6efdc", disc: "#e9b44c" }} /></g>
+              <g className="ra-pop"><Vertebra p={b} c={{ bone: "#f6efdc", disc: "#ffb400" }} /></g>
             </g>
           );
         })}

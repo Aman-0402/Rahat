@@ -44,7 +44,7 @@ export function Vertebra({ p, c }: { p: Pose; c: Colours }) {
 }
 
 /** The healthy spine standing still. */
-export function SpineStatic({ className = "", bone = "#f4ecd8", disc = "#e9b44c", line = "#14183a" }: { className?: string; bone?: string; disc?: string; line?: string }) {
+export function SpineStatic({ className = "", bone = "#f4ecd8", disc = "#ffb400", line = "#14183a" }: { className?: string; bone?: string; disc?: string; line?: string }) {
   return (
     <svg viewBox="0 0 120 200" className={className} aria-hidden>
       {pose("tall").map((p, i) => (
@@ -62,7 +62,7 @@ export function HeroArt() {
   const ribs = p.slice(3, 10);
   return (
     <svg viewBox="0 0 440 440" className="w-full" aria-hidden>
-      <circle cx="220" cy="220" r="200" fill="var(--color-peach)" />
+      <circle cx="220" cy="220" r="200" fill="var(--color-bone)" />
       <circle cx="342" cy="96" r="46" fill="var(--color-sun)" opacity="0.75" />
       <circle cx="78" cy="344" r="34" fill="var(--color-mint)" />
       <g transform="translate(94 2) scale(2.1)">
@@ -75,13 +75,11 @@ export function HeroArt() {
         <path d={`M${p[12].x - 30} ${p[12].y + 8} q30 -14 60 0 q4 22 -30 30 q-34 -8 -30 -30z`} fill="none" stroke="var(--color-accent)" strokeOpacity="0.4" strokeWidth="1.300" />
         {p.map((v, i) => (
           <g key={i} transform={`translate(${v.x.toFixed(1)} ${v.y.toFixed(1)}) rotate(${v.r.toFixed(1)})`}>
-            <Vertebra p={v} c={{ bone: "#f6efdc", disc: "#e9b44c", line: "#14183a" }} />
+            <Vertebra p={v} c={{ bone: "#f6efdc", disc: "#ffb400", line: "#14183a" }} />
           </g>
         ))}
       </g>
-      <circle className="pulse-dot" cx="233" cy="316" r="12" fill="var(--color-sun)" opacity="0.9" />
-      <path className="sparkle" d="M372 214l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="var(--color-sun)" />
-      <path className="sparkle" style={{ animationDelay: "0.7s" }} d="M70 140l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="var(--color-accent)" />
+      <circle cx="233" cy="316" r="12" fill="var(--color-sun)" opacity="0.9" />
     </svg>
   );
 }

@@ -14,7 +14,6 @@
  * libraries and images used here keep their own licenses.
  */
 
-import { HeartHandshake } from "lucide-react";
 import { t } from "../i18n";
 import { SectionHead } from "./Blocks";
 
@@ -34,7 +33,7 @@ export default function FirstVisit() {
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <ol data-reveal className="grid gap-3">
           {STEPS.map(([title, text], i) => (
-            <li key={title} className="flex gap-4 rounded-2xl border border-line bg-white p-4 sm:p-5">
+            <li key={title} className="flex gap-4 rounded-lg border border-line bg-white p-4 sm:p-5">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent font-display text-xl font-bold text-white">{i + 1}</span>
               <div>
                 <h3 className="font-display text-xl font-bold">{t(title)}</h3>
@@ -43,8 +42,7 @@ export default function FirstVisit() {
             </li>
           ))}
         </ol>
-        <aside data-reveal className="grid content-start gap-3 self-start rounded-[2rem] bg-mint p-6 sm:p-8">
-          <HeartHandshake size={34} className="text-open" aria-hidden />
+        <aside data-reveal className="grid content-start gap-3 self-start rounded-lg border-t-8 border-jade bg-mint p-6 sm:p-8">
           <h3 className="font-display text-2xl font-bold">{t("Care that is gentle")}</h3>
           <ul className="grid gap-2 text-lg">
             <li>{t("We tell you what we are about to do, before we touch.")}</li>
