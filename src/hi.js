@@ -19,6 +19,14 @@
  * A missing key shows the English text, so nothing breaks; `window.__missing` lists them in development.
  */
 export const HI = {
+  "Care you can see": "ऐसी देखभाल जो आप देख सकें",
+  "Gentle exams, honest scans and a plan you can follow at home.": "नरम जाँच, ईमानदार स्कैन और घर पर अपनाने लायक योजना।",
+  "A doctor pointing at a knee X-ray": "घुटने के एक्स-रे की ओर इशारा करता डॉक्टर",
+  "A physiotherapist checking a patient's back posture": "मरीज़ की पीठ की बनावट जाँचती फ़िज़ियोथेरेपिस्ट",
+  "A person holding a painful knee": "दर्द वाला घुटना पकड़े हुए व्यक्ति",
+  "A woman stretching her leg with a physiotherapist's guidance": "फ़िज़ियोथेरेपिस्ट के मार्गदर्शन में पैर खींचती महिला",
+  "A doctor in the clinic": "क्लिनिक में डॉक्टर",
+  "Two doctors reading a knee scan together": "घुटने का स्कैन साथ पढ़ते दो डॉक्टर",
   "Skip to content": "सीधे मुख्य भाग पर जाएँ",
   "Quick actions": "तुरंत करें",
   "Call": "कॉल",
@@ -88,7 +96,7 @@ export const HI = {
   "Today": "आज",
   "Footer": "फ़ुटर",
   "Pages": "पेज",
-  "Pictures drawn for this site.": "इस साइट के लिए बनाई गई तस्वीरें।",
+  "Stock photos stand in for the real clinic.": "असली क्लिनिक की जगह स्टॉक तस्वीरें लगी हैं।",
   "Website by": "वेबसाइट बनाने वाले:",
   "I want a website like {name}.": "मुझे {name} जैसी वेबसाइट चाहिए।",
   "Main": "मुख्य मेनू",

@@ -19,13 +19,13 @@ import { SectionHead } from "../components/Blocks";
 import Facts from "../components/Facts";
 import Finder from "../components/Finder";
 import FirstVisit from "../components/FirstVisit";
-import { HeroArt } from "../components/SpineArt";
 import TreatmentCard from "../components/TreatmentCard";
 import Viewer from "../components/Viewer";
 import { BOOK, PAGES } from "../clinic";
 import { getLang, t } from "../i18n";
 import { openStatus } from "../logic.js";
 import { useNow } from "../motion";
+import { Photo } from "../photo";
 import { CLINIC, treatment } from "../site";
 
 const POPULAR = ["spine", "disc", "joint", "sports", "physio", "replace"];
@@ -47,12 +47,22 @@ export default function Home() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[34rem] lg:max-w-[clamp(18rem,calc(100svh-14rem),34rem)]">
-            <HeroArt />
+            <Photo name="hero" w={1100} h={880} eager alt="A doctor pointing at a knee X-ray" className="aspect-[5/4] w-full rounded-xl border-2 border-ink shadow-[8px_8px_0_var(--color-sun)]" />
           </div>
         </div>
       </section>
 
       <Facts />
+
+      <section className="wrap pt-14 sm:pt-20" aria-labelledby="inside-title">
+        <SectionHead id="inside-title" title="Care you can see" text="Gentle exams, honest scans and a plan you can follow at home." />
+        <div data-reveal className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-6">
+          {[["care-back", "A physiotherapist checking a patient's back posture", "border-accent"], ["care-knee", "A person holding a painful knee", "border-sun"], ["care-leg", "A woman stretching her leg with a physiotherapist's guidance", "border-jade"]].map(([name, alt, tone]) => (
+            <Photo key={name} name={name} alt={alt} w={900} h={700} className={`aspect-[9/7] w-full rounded-xl border-b-8 ${tone}`} />
+          ))}
+        </div>
+      </section>
+
       <Finder />
       <Viewer />
 
