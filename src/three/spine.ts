@@ -90,8 +90,10 @@ function vertebra(r: number, h: number, mat: THREE.Material, i: number) {
 export function startSpine(host: HTMLElement, onPick: (region: Region | null) => void) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // Phones get a lighter renderer: fewer pixels, and no edge smoothing where the screen is already dense.
+  const lite = matchMedia("(pointer: coarse)").matches || innerWidth < 900;
+  const renderer = new THREE.WebGLRenderer({ antialias: !lite || devicePixelRatio < 2, alpha: true, powerPreference: lite ? "low-power" : "default" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 1.5 : 2));
   renderer.domElement.style.cssText = "display:block;width:100%;height:100%";
   host.append(renderer.domElement);
 

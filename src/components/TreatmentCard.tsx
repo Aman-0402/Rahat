@@ -26,7 +26,7 @@ export const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
 export default function TreatmentCard({ item, full = false }: { item: Treatment; full?: boolean }) {
   const tone = TONES[[...item.id].reduce((n, c) => n + c.charCodeAt(0), 0) % TONES.length];
   return (
-    <article id={item.id} className={`scroll-mt-24 grid content-start gap-3 rounded-lg border border-t-8 border-line bg-white p-6 ${tone}`}>
+    <article id={item.id} className={`relative scroll-mt-24 grid content-start gap-3 rounded-lg border border-t-8 border-line bg-white p-6 transition-shadow hover:shadow-lg motion-reduce:transition-none focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-accent ${tone}`}>
       <h3 className="font-display text-2xl font-bold">{t(item.name)}</h3>
       <p className="text-muted">{t(item.text)}</p>
       <p className="font-display text-xl font-bold">{t("from")} {rupees(item.from)}{item.per && <span className="text-base font-normal text-muted"> {t(item.per)}</span>}</p>
@@ -39,7 +39,7 @@ export default function TreatmentCard({ item, full = false }: { item: Treatment;
           <p className="rounded-lg bg-bone p-3 text-sm"><b>{t("What to expect:")}</b> {t(item.expect)}</p>
         </>
       )}
-      <a className="btn mt-1 w-fit" href={`${BOOK}?treatment=${item.id}#book`}>{t("Book this")}</a>
+      <a className="btn stretch mt-1 w-fit" href={`${BOOK}?treatment=${item.id}#book`}>{t("Book this")}</a>
     </article>
   );
 }
