@@ -2,7 +2,7 @@
 
 ## Goal
 
-Rahat is a frontend-only sample website for bone, joint and back clinics (an orthopedic doctor with a physiotherapist), shown to clinic owners in Bokaro Steel City to sell them a website. React, Vite, Tailwind. English and Hindi (switch in the header). No backend. It is a separate demo from CareUHere (a general clinic) and from Muskaan (dental): the owner wants one site per specialty.
+Rahat is a frontend-only sample website for bone, joint and back clinics (an orthopedic doctor with a physiotherapist), shown to clinic owners in Lucknow to sell them a website. React, Vite, Tailwind. English and Hindi (switch in the header). No backend. It is a separate demo from CareUHere (a general clinic) and from Muskaan (dental): the owner wants one site per specialty.
 
 - Live: https://aman-0402.github.io/Rahat/
 - Code: https://github.com/Aman-0402/Rahat
@@ -44,6 +44,8 @@ Making this site for a real clinic (do not push a real clinic's data to this pub
 
 - 2026-12-23: first version. Built from Muskaan's code. Five pages, English and Hindi, body pain finder (8 areas, 6 feelings, who to see), 3D spine with four condition views, eleven kinds of care with sample prices, booking request and a short question form on WhatsApp, first-visit steps, two sample specialists, drawn opening.
 - 2026-12-23: Better body and spine UI at the owner's request. The pain finder's body is one smooth outline with soft tappable ovals, a faint spine and a glow on the chosen place (`BODY` and `SPOTS` in `Finder.tsx`, `.body-spot` in `index.css`). The 3D spine has a hint pill, region chips (Neck, Chest, Lower back, Sacrum and pelvis) that work without dragging (`select()` in `spine.ts`), a stronger highlight and a softer backdrop.
+
+- 2026-12-30: made for Uttar Pradesh rules. Sample address moved to Lucknow. New Registration and rates section on About (linked from the footer): medical council number for the doctor, council number for the physiotherapist, clinic registration number, link to the rate list, and what the clinic does not claim (no cure promise, no before-and-after pictures, no invented reviews, not a diagnosis). Numbers are made up (`src/registration.ts`); replace them for a real clinic and check the physiotherapist council name for the state. Hindi added.
 
 ## Copyright header
 
