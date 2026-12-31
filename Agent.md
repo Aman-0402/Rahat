@@ -29,6 +29,7 @@ Rahat is a frontend-only sample website for bone, joint and back clinics (an ort
 - This repository is public: no lead data, no secrets.
 - Respect `prefers-reduced-motion`. No sideways scroll from 320px to 2560px.
 - Medical text is general guidance written for a sample site. A real clinic must have its own doctors check every cause, tip and emergency line in `src/finder.js` and the texts in `src/site.ts` before it goes live.
+- The footer ends with the domain line: "On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours." (same meaning as `DOMAIN_NOTE` in the freelancer repo's `src/content/packages.ts`; owner's words, 2026-12-31). Keep it in the footer of every page and in any new demo built from this one. The Hindi is in `src/hi.js`; a test fails if it is missing.
 
 ## New clinic checklist
 
